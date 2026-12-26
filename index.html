@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>인생 지식 도감</title>
-  <meta name="description" content="26개 분야 161편 지식 노트 · 용어 60선 · 세계 위인 100인 · 미술·음악 명작 100선 · 사자성어·속담·명언 100선">
+  <meta name="description" content="26개 분야 161편 지식 노트 · 용어 60선 · 세계 위인 100인 · 미술·음악 명작 100선 · 사자성어·속담·명언 100선 · 고교 교과과정 100단원">
   <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
   <meta name="mobile-web-app-capable" content="yes">
@@ -61,7 +61,7 @@
     <header class="topbar">
       <div>
         <h1 class="topbar-title">인생 지식 도감</h1>
-        <p class="topbar-sub">26개 분야 161편 · 용어 60 · 위인 100 · 명작 100 · 명언·속담 100</p>
+        <p class="topbar-sub">26개 분야 161편 · 용어 60 · 위인 100 · 명작 100 · 명언 100 · 교과과정 100</p>
       </div>
     </header>
 
@@ -71,6 +71,7 @@
       <button class="mode-btn" data-mode="people" type="button">위인 (100)</button>
       <button class="mode-btn" data-mode="arts" type="button">명작 (100)</button>
       <button class="mode-btn" data-mode="idioms" type="button">명언 (100)</button>
+      <button class="mode-btn" data-mode="curriculum" type="button">교과과정 (100)</button>
     </div>
 
     <div id="notes-view">
@@ -246,6 +247,21 @@
       <div class="chips" id="idm-kinds"></div>
       <div class="enc-grid" id="idm-list"></div>
     </section>
+
+    <section id="curriculum-view" hidden aria-label="고교 수준 교과과정 100단원">
+      <div class="t-progress-card">
+        <div class="t-prog-top">
+          <span id="cur-prog-text">학습한 단원 0 / 100단원 (0%)</span>
+          <span class="section-count" id="cur-count">100단원</span>
+        </div>
+        <div class="bar-track" style="margin-top:10px"><div class="bar-fill" id="cur-prog-bar" style="width:0%"></div></div>
+      </div>
+      <div class="search-wrap">
+        <input id="cur-search" class="search-input" style="padding-left:16px" type="search" placeholder="과목·공식·개념 검색 (예: 맞춤법, 복리, 수요, 삼권분립, 옴, 멘델, 사계절)..." aria-label="교과과정 검색">
+      </div>
+      <div class="chips" id="cur-subjects"></div>
+      <div class="enc-grid" id="cur-list"></div>
+    </section>
   </div>
   <div class="reader-backdrop" id="reader-backdrop"></div>
 
@@ -262,6 +278,7 @@
   <script src="data-people.js"></script>
   <script src="data-arts.js"></script>
   <script src="data-idioms.js"></script>
+  <script src="data-curriculum.js"></script>
   <script src="app.js"></script>
   <script src="terms.js"></script>
   <script src="culture.js"></script>

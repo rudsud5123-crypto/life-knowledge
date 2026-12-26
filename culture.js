@@ -2,6 +2,7 @@
   const PEOPLE = window.LIFE_PEOPLE || [];
   const ARTS = window.LIFE_ARTS || [];
   const IDIOMS = window.LIFE_IDIOMS || [];
+  const CURRICULUM = window.LIFE_CURRICULUM || [];
 
   const isDone = (prefix, id) => localStorage.getItem(prefix + id) === "1";
   const toggleDone = (prefix, id) => {
@@ -16,6 +17,8 @@
   let aQ = "";
   let iKind = "전체";
   let iQ = "";
+  let cSubj = "전체";
+  let cQ = "";
 
   const $ = (s) => document.querySelector(s);
   const notesView = $("#notes-view");
@@ -23,6 +26,7 @@
   const peopleView = $("#people-view");
   const artsView = $("#arts-view");
   const idiomsView = $("#idioms-view");
+  const curriculumView = $("#curriculum-view");
 
   function setMainTab(tab) {
     notesView.hidden = tab !== "notes";
@@ -30,12 +34,24 @@
     peopleView.hidden = tab !== "people";
     artsView.hidden = tab !== "arts";
     if (idiomsView) idiomsView.hidden = tab !== "idioms";
+    if (curriculumView) curriculumView.hidden = tab !== "curriculum";
+    const activeBtn = document.querySelector('.mode-btn[data-mode="' + tab + '"]');
     document.querySelectorAll(".mode-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.mode === tab);
     });
+    // Keep the active tab visible when the 6-tab strip scrolls horizontally on narrow phones
+    const strip = document.querySelector(".mode-switch");
+    if (strip && activeBtn && strip.scrollWidth > strip.clientWidth) {
+      const sr = strip.getBoundingClientRect();
+      const ar = activeBtn.getBoundingClientRect();
+      if (ar.left < sr.left || ar.right > sr.right) {
+        strip.scrollLeft += ar.left + ar.width / 2 - (sr.left + sr.width / 2);
+      }
+    }
     if (tab === "people") renderPeople();
     if (tab === "arts") renderArts();
     if (tab === "idioms") renderIdioms();
+    if (tab === "curriculum") renderCurriculum();
   }
 
   // Override mode-btn click binding so all 4 tabs switch cleanly
@@ -207,6 +223,66 @@
     });
   }
 
+  // CURRICULUM (교과과정 100)
+  function renderCurriculum() {
+    if (!curriculumView) return;
+    const count = CURRICULUM.filter((c) => isDone("cur_", c.id)).length;
+    const pct = CURRICULUM.length ? Math.round((count / CURRICULUM.length) * 100) : 0;
+    $("#cur-prog-text").textContent = `학습한 단원 ${count} / ${CURRICULUM.length}단원 (${pct}%)`;
+    $("#cur-prog-bar").style.width = pct + "%";
+
+    const subjects = ["전체", ...Array.from(new Set(CURRICULUM.map((c) => c.subject)))];
+    const subjEl = $("#cur-subjects");
+    subjEl.innerHTML = subjects
+      .map((s) => `<button class="chip ${cSubj === s ? "active" : ""}" data-csubj="${s}" type="button">${s}</button>`)
+      .join("");
+    subjEl.querySelectorAll("button").forEach((b) => {
+      b.addEventListener("click", () => {
+        cSubj = b.dataset.csubj;
+        renderCurriculum();
+      });
+    });
+
+    const q = cQ.trim().toLowerCase();
+    const list = CURRICULUM.filter((c) => {
+      if (cSubj !== "전체" && c.subject !== cSubj) return false;
+      if (q && !(c.subject + c.level + c.title + c.core + (c.example || "")).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    $("#cur-count").textContent = `${list.length}단원`;
+    $("#cur-list").innerHTML = list
+      .map((c) => {
+        const done = isDone("cur_", c.id);
+        return `
+          <button class="enc-card ${done ? "is-done" : ""}" data-cid="${c.id}" type="button">
+            <div class="enc-top">
+              <span class="enc-badge">${c.subject} · ${c.level}</span>
+              ${done ? `<span class="enc-year" style="color:var(--ok);font-weight:700">✓ 완료</span>` : ""}
+            </div>
+            <div class="enc-name">${c.title}</div>
+            <div class="enc-core">${c.core}</div>
+            ${c.example ? `<div class="enc-work">예시: ${c.example}</div>` : ""}
+          </button>`;
+      })
+      .join("");
+
+    $("#cur-list").querySelectorAll(".enc-card").forEach((el) => {
+      el.addEventListener("click", () => {
+        toggleDone("cur_", el.dataset.cid);
+        renderCurriculum();
+      });
+    });
+  }
+
+  const cSearch = $("#cur-search");
+  if (cSearch) {
+    cSearch.addEventListener("input", () => {
+      cQ = cSearch.value;
+      renderCurriculum();
+    });
+  }
+
   const iSearch = $("#idm-search");
   if (iSearch) {
     iSearch.addEventListener("input", () => {
@@ -230,9 +306,9 @@
     });
   }
 
-  // Restore saved tab if people, arts, or idioms
+  // Restore saved tab if people, arts, idioms, or curriculum
   const saved = sessionStorage.getItem("lk_mode");
-  if (saved === "people" || saved === "arts" || saved === "idioms") {
+  if (saved === "people" || saved === "arts" || saved === "idioms" || saved === "curriculum") {
     setMainTab(saved);
   }
 })();
