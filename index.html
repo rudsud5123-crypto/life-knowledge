@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>인생 지식 도감</title>
-  <meta name="description" content="26개 분야 161편 지식 노트 · 용어 60선 · 세계 위인 100인 · 미술·음악 명작 100선 · 사자성어·속담·명언 100선 · 고교 교과과정 100단원">
+  <meta name="description" content="26개 분야 161편 지식 노트 · 용어 60선 · 세계 위인 100인 · 미술·음악 명작 100선 · 사자성어·속담·명언 100선 · 고교 교과과정 100단원 · 더보기 390(두뇌 퀴즈·단위 계산기·비즈니스·한자·대화법·미식·향수·여행·수도·연표) 총 1,011항목">
   <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
   <meta name="mobile-web-app-capable" content="yes">
@@ -61,7 +61,7 @@
     <header class="topbar">
       <div>
         <h1 class="topbar-title">인생 지식 도감</h1>
-        <p class="topbar-sub">26개 분야 161편 · 용어 60 · 위인 100 · 명작 100 · 명언 100 · 교과과정 100</p>
+        <p class="topbar-sub">도감 161 · 용어 60 · 위인 100 · 명작 100 · 명언 100 · 교과 100 · 더보기 390 + 계산기·퀴즈</p>
       </div>
     </header>
 
@@ -72,6 +72,7 @@
       <button class="mode-btn" data-mode="arts" type="button">명작 (100)</button>
       <button class="mode-btn" data-mode="idioms" type="button">명언 (100)</button>
       <button class="mode-btn" data-mode="curriculum" type="button">교과과정 (100)</button>
+      <button class="mode-btn" data-mode="more" type="button">더보기+ (390)</button>
     </div>
 
     <div id="notes-view">
@@ -262,6 +263,8 @@
       <div class="chips" id="cur-subjects"></div>
       <div class="enc-grid" id="cur-list"></div>
     </section>
+
+    <section id="more-view" hidden aria-label="두뇌 퀴즈·단위·비즈니스·한자·대화법·미식·여행·연표"></section>
   </div>
   <div class="reader-backdrop" id="reader-backdrop"></div>
 
@@ -279,9 +282,12 @@
   <script src="data-arts.js"></script>
   <script src="data-idioms.js"></script>
   <script src="data-curriculum.js"></script>
+  <script src="data-v4-a.js"></script>
+  <script src="data-v4-b.js"></script>
   <script src="app.js"></script>
   <script src="terms.js"></script>
   <script src="culture.js"></script>
+  <script src="v4.js"></script>
   <script>
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       window.addEventListener("load", function () {
