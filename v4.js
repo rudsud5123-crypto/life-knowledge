@@ -89,7 +89,8 @@
   }
 
   function makeOptions(item) {
-    const picks = [...item.pool].sort(() => Math.random() - 0.5).slice(0, 3);
+    const uniq = Array.from(new Set(item.pool.filter((x) => x !== item.answer)));
+    const picks = uniq.sort(() => Math.random() - 0.5).slice(0, 3);
     return [item.answer, ...picks].sort(() => Math.random() - 0.5);
   }
 
@@ -199,16 +200,26 @@
     const valEl = body.querySelector("#u-val");
     const outEl = body.querySelector("#u-out");
     const calc = () => {
-      const v = parseFloat(valEl.value);
-      if (isNaN(v)) { outEl.textContent = "숫자를 입력해 주세요"; return; }
+      const raw = parseFloat(valEl.value);
+      if (!Number.isFinite(raw)) { outEl.textContent = "유효한 숫자를 입력해 주세요"; return; }
+      const v = raw === 0 ? 0 : raw;
       const t = typeEl.value;
-      if (t === "py") outEl.textContent = `${v}평 = ${(v * 3.3058).toFixed(2)}㎡`;
-      else if (t === "m2") outEl.textContent = `${v}㎡ = ${(v / 3.3058).toFixed(2)}평`;
-      else if (t === "in") outEl.textContent = `${v}인치 = ${(v * 2.54).toFixed(1)}cm`;
-      else if (t === "lb") outEl.textContent = `${v}lb = ${(v * 0.4536).toFixed(2)}kg`;
-      else if (t === "f") outEl.textContent = `${v}°F = ${(((v - 32) * 5) / 9).toFixed(1)}°C`;
-      else if (t === "vat") outEl.textContent = `합계 ${Math.round(v * 1.1).toLocaleString()}원 (부가세 ${Math.round(v * 0.1).toLocaleString()}원)`;
-      else if (t === "disc") outEl.textContent = `20% 할인가 ${Math.round(v * 0.8).toLocaleString()}원 (${Math.round(v * 0.2).toLocaleString()}원 절약)`;
+      if (t !== "f" && v < 0) { outEl.textContent = "0 이상의 숫자를 입력해 주세요"; return; }
+      const fmt0 = (n) => (Object.is(n, -0) || n === 0 ? 0 : n);
+      if (t === "py") outEl.textContent = `${v}평 = ${fmt0(Number((v * 3.3058).toFixed(2)))}㎡`;
+      else if (t === "m2") outEl.textContent = `${v}㎡ = ${fmt0(Number((v / 3.3058).toFixed(2)))}평`;
+      else if (t === "in") outEl.textContent = `${v}인치 = ${fmt0(Number((v * 2.54).toFixed(1)))}cm`;
+      else if (t === "lb") outEl.textContent = `${v}lb = ${fmt0(Number((v * 0.4536).toFixed(2)))}kg`;
+      else if (t === "f") outEl.textContent = `${v}°F = ${fmt0(Number((((v - 32) * 5) / 9).toFixed(1)))}°C`;
+      else if (t === "vat") {
+        const base = Math.round(v);
+        const tax = Math.round(v * 0.1);
+        outEl.textContent = `합계 ${fmt0(base + tax).toLocaleString()}원 (공급가 ${fmt0(base).toLocaleString()} + 부가세 ${fmt0(tax).toLocaleString()}, 원 단위 반올림)`;
+      } else if (t === "disc") {
+        const orig = Math.round(v);
+        const saved = Math.round(v * 0.2);
+        outEl.textContent = `20% 할인가 ${fmt0(orig - saved).toLocaleString()}원 (${fmt0(saved).toLocaleString()}원 절약, 원 단위 반올림)`;
+      }
     };
     typeEl.addEventListener("change", calc);
     valEl.addEventListener("input", calc);
@@ -231,7 +242,7 @@
     const it = quizItems[qIdx];
     body.innerHTML = `
       <div class="t-progress-card" style="margin-bottom:12px">
-        <div class="t-prog-top"><span>${sub === "daily5" ? "오늘의 랜덤 5분" : "고교 교과과정 퀴즈"} · ${qIdx + 1} / ${quizItems.length}</span><span class="section-count">점수 ${qScore} · 오답노트 ${wrongCount}</span></div>
+        <div class="t-prog-top"><span>${sub === "daily5" ? "오늘의 랜덤 5분 (기존 항목 재활용)" : "고교 교과과정 퀴즈 (기존 항목 재활용)"} · ${qIdx + 1} / ${quizItems.length}</span><span class="section-count">점수 ${qScore} · 오답노트 ${wrongCount}</span></div>
         <div class="bar-track" style="margin-top:10px"><div class="bar-fill" style="width:${Math.round((qIdx / quizItems.length) * 100)}%"></div></div>
       </div>
       <div class="enc-card" style="padding:18px;margin-bottom:12px">
@@ -389,5 +400,73 @@
     if (sub === "curquiz" || sub === "daily5") startQuiz(sub);
     render();
     scrollMoreTabIntoView();
+  }
+
+  // Backup / Restore / Reset bar (localStorage safety — inline confirm/status so it works inside Pickle mini-app too)
+  const expBtn = document.getElementById("lk-export-btn");
+  const impInput = document.getElementById("lk-import-input");
+  const rstBtn = document.getElementById("lk-reset-btn");
+  const statusEl = document.getElementById("lk-storage-msg");
+  const showMsg = (txt) => {
+    if (statusEl) { statusEl.textContent = txt; statusEl.hidden = false; }
+  };
+  if (expBtn) {
+    expBtn.addEventListener("click", () => {
+      const dump = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        dump[k] = localStorage.getItem(k);
+      }
+      const blob = new Blob([JSON.stringify({ app: "life-knowledge", exportedAt: new Date().toISOString(), data: dump }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `life-knowledge-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      showMsg("백업 JSON 파일을 저장했어요.");
+    });
+  }
+  if (impInput) {
+    impInput.addEventListener("change", (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const data = parsed && typeof parsed.data === "object" ? parsed.data : parsed;
+          if (!data || typeof data !== "object") throw new Error("invalid");
+          Object.entries(data).forEach(([k, val]) => {
+            if (typeof k === "string" && typeof val === "string") localStorage.setItem(k, val);
+          });
+          showMsg("기록을 복원했어요. 새로고침합니다...");
+          setTimeout(() => location.reload(), 600);
+        } catch {
+          showMsg("올바른 JSON 백업 파일이 아니에요.");
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+  if (rstBtn) {
+    let armed = false;
+    let armTimer = null;
+    rstBtn.addEventListener("click", () => {
+      if (!armed) {
+        armed = true;
+        rstBtn.textContent = "한 번 더 탭: 전체 초기화";
+        showMsg("초기화하면 학습 기록·북마크·메모·오답노트가 모두 삭제돼요 (먼저 백업 권장). 5초 내 한 번 더 누르면 실행됩니다.");
+        armTimer = setTimeout(() => {
+          armed = false;
+          rstBtn.textContent = "기록 초기화";
+        }, 5000);
+        return;
+      }
+      clearTimeout(armTimer);
+      localStorage.clear();
+      sessionStorage.removeItem("lk_mode");
+      sessionStorage.removeItem("lk_v4_sub");
+      location.reload();
+    });
   }
 })();

@@ -61,7 +61,7 @@
     <header class="topbar">
       <div>
         <h1 class="topbar-title">인생 지식 도감</h1>
-        <p class="topbar-sub">도감 161 · 용어 60 · 위인 100 · 명작 100 · 명언 100 · 교과 100 · 더보기 390 + 계산기·퀴즈</p>
+        <p class="topbar-sub">총 1,011항목 · 도감 161 · 용어 60 · 위인 100 · 명작 100 · 명언 100 · 교과 100 · 더보기 390 (계산기·퀴즈는 기존 항목 재활용)</p>
       </div>
     </header>
 
@@ -249,11 +249,11 @@
       <div class="enc-grid" id="idm-list"></div>
     </section>
 
-    <section id="curriculum-view" hidden aria-label="고교 수준 교과과정 100단원">
+    <section id="curriculum-view" hidden aria-label="고교 수준 교과과정 100단원 (10과목)">
       <div class="t-progress-card">
         <div class="t-prog-top">
           <span id="cur-prog-text">학습한 단원 0 / 100단원 (0%)</span>
-          <span class="section-count" id="cur-count">100단원</span>
+          <span class="section-count" id="cur-count">10과목(사회·경제 통합) × 10단원</span>
         </div>
         <div class="bar-track" style="margin-top:10px"><div class="bar-fill" id="cur-prog-bar" style="width:0%"></div></div>
       </div>
@@ -265,6 +265,16 @@
     </section>
 
     <section id="more-view" hidden aria-label="두뇌 퀴즈·단위·비즈니스·한자·대화법·미식·여행·연표"></section>
+
+    <footer style="margin-top:24px;padding:14px 4px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:12px;color:var(--quiet)">
+      <span>학습 기록은 이 기기 브라우저에 자동 저장돼요.</span>
+      <span style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+        <button id="lk-export-btn" type="button" class="chip" style="padding:5px 10px;font-size:12px">백업 내보내기</button>
+        <label class="chip" style="padding:5px 10px;font-size:12px;cursor:pointer">복원하기<input id="lk-import-input" type="file" accept="application/json" hidden></label>
+        <button id="lk-reset-btn" type="button" class="chip" style="padding:5px 10px;font-size:12px;color:var(--bad)">기록 초기화</button>
+      </span>
+      <span id="lk-storage-msg" hidden style="width:100%;font-size:12px;color:var(--ok)"></span>
+    </footer>
   </div>
   <div class="reader-backdrop" id="reader-backdrop"></div>
 
