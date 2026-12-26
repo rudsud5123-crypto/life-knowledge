@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>인생 지식 도감</title>
+  <meta name="description" content="23개 분야 150편 지식 노트 · 용어 60선 · 세계 위인 100인 · 미술·음악 명작 100선">
+  <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="인생 지식 도감">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Inline SVG sprite: UI glyphs + category icons (no external images) -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- UI glyphs -->
+      <symbol id="glyph-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m19.6 19.6-4.1-4.1"/></symbol>
+      <symbol id="glyph-check" viewBox="0 0 24 24"><path d="m5 12.5 4.6 4.6L19 7.6"/></symbol>
+      <symbol id="glyph-bookmark" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-4.2L5.5 20V5.5a1 1 0 0 1 1-1z"/></symbol>
+      <symbol id="glyph-chevron-left" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
+      <symbol id="glyph-chevron-right" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+      <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="glyph-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="glyph-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 5.5 20 12l-6.5 6.5"/></symbol>
+
+      <!-- Category icons (one per category picture slug) -->
+      <symbol id="catpic-wallet" viewBox="0 0 24 24"><path d="M5.5 6.5h11.5a1.5 1.5 0 0 1 1.5 1.5v1"/><rect x="3.5" y="8.5" width="17" height="11" rx="2.5"/><path d="M20.5 12h-4a2.25 2.25 0 0 0 0 4.5h4"/></symbol>
+      <symbol id="catpic-stock-chart" viewBox="0 0 24 24"><path d="M4 4.5v15h16"/><path d="m7 15 3.5-4 3 2.5L18 8"/><path d="M15 8h3v3"/></symbol>
+      <symbol id="catpic-receipt-calculator" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></symbol>
+      <symbol id="catpic-house" viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></symbol>
+      <symbol id="catpic-balance-scale" viewBox="0 0 24 24"><path d="M12 4.5v15"/><path d="M7.5 19.5h9"/><path d="M4.5 7.5h15"/><path d="M4.5 7.5 2.5 13a2.6 2.6 0 0 0 4 0z"/><path d="M19.5 7.5 17.5 13a2.6 2.6 0 0 0 4 0z"/></symbol>
+      <symbol id="catpic-baby-bottle" viewBox="0 0 24 24"><path d="M9.5 8.5h5v9a2.5 2.5 0 0 1-2.5 2.5 2.5 2.5 0 0 1-2.5-2.5z"/><path d="M10.2 8.5V6.2h3.6v2.3"/><path d="M12 6.2V4.2"/><path d="M12 12h2M12 15h2"/></symbol>
+      <symbol id="catpic-kids-table" viewBox="0 0 24 24"><rect x="3.5" y="13.5" width="7.5" height="7" rx="1.5"/><rect x="13" y="13.5" width="7.5" height="7" rx="1.5"/><rect x="8.25" y="5" width="7.5" height="7" rx="1.5"/></symbol>
+      <symbol id="catpic-heartbeat" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-9.8A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.6c0 5.4-7.5 9.8-7.5 9.8z"/><path d="M7 12h2.6l1.2-2.4 1.9 4.6 1.2-2.2h2.4"/></symbol>
+      <symbol id="catpic-light-bulb" viewBox="0 0 24 24"><path d="M9.5 17.5h5M10.2 20.5h3.6"/><path d="M12 3.5a6.2 6.2 0 0 0-3.7 11.2c.7.5 1 1.1 1.1 2.3h5.2c.1-1.2.4-1.8 1.1-2.3A6.2 6.2 0 0 0 12 3.5z"/></symbol>
+      <symbol id="catpic-speech-bubbles" viewBox="0 0 24 24"><path d="M4.5 5h15a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5H11.5L7 20.5V17H4.5A2.5 2.5 0 0 1 2 14.5v-7A2.5 2.5 0 0 1 4.5 5z"/><circle cx="8" cy="11" r=".95" fill="currentColor" stroke="none"/><circle cx="12" cy="11" r=".95" fill="currentColor" stroke="none"/><circle cx="16" cy="11" r=".95" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="catpic-laptop-coffee" viewBox="0 0 24 24"><path d="M5 15.5V6a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 19 6v9.5"/><path d="M2.5 15.5h19l-1.6 3H4.1z"/><path d="M8 8.5h8M8 11.5h5"/></symbol>
+      <symbol id="catpic-fire-extinguisher" viewBox="0 0 24 24"><path d="M12 3.5 5 6.2v5.3c0 4.3 3 7.5 7 9 4-1.5 7-4.7 7-9V6.2z"/><path d="m9 12 2.2 2.2 4-4.2"/></symbol>
+      <symbol id="catpic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><ellipse cx="12" cy="12" rx="4" ry="8.5"/><path d="M5.2 7.5c1.9 1.1 4.2 1.7 6.8 1.7s4.9-.6 6.8-1.7M5.2 16.5c1.9-1.1 4.2-1.7 6.8-1.7s4.9.6 6.8 1.7"/></symbol>
+      <symbol id="catpic-map" viewBox="0 0 24 24"><path d="M3.5 6.5 9 4.5l6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></symbol>
+      <symbol id="catpic-map-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.4"/></symbol>
+      <symbol id="catpic-book-stack" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="4.2" rx="1.4"/><rect x="3" y="9.9" width="18" height="4.2" rx="1.4"/><rect x="5" y="15.8" width="14" height="4.2" rx="1.4"/></symbol>
+      <symbol id="catpic-scroll-ribbon" viewBox="0 0 24 24"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v14.5H6.5A1.5 1.5 0 0 0 5 20z"/><path d="M5 20a1.5 1.5 0 0 1 1.5-1.5H19V20"/><path d="M14.5 4v5l-1.6-1.2L11.3 9V4"/></symbol>
+      <symbol id="catpic-gift-envelope" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M3.5 6.5h17v3.5h-17z"/><path d="M12 6.5V20"/><path d="M12 6.5c-1.5-2.5-5-2.5-4.5 0 .3 1.3 2.5 1.5 4.5 0zM12 6.5c1.5-2.5 5-2.5 4.5 0-.3 1.3-2.5 1.5-4.5 0z"/></symbol>
+      <symbol id="catpic-car-coins" viewBox="0 0 24 24"><path d="M5.5 11.5 7 7.6A2 2 0 0 1 8.9 6.3h6.2A2 2 0 0 1 17 7.6l1.5 3.9"/><rect x="3" y="11.5" width="18" height="5" rx="2"/><path d="M6.5 16.5v2M17.5 16.5v2"/><path d="M6.5 14h1.5M16 14h1.5"/></symbol>
+      <symbol id="catpic-first-aid-kit" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5"/><path d="M12 11v5M9.5 13.5h5"/></symbol>
+      <symbol id="catpic-robot" viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11" rx="3.2"/><path d="M12 8V5"/><circle cx="12" cy="3.8" r="1.2"/><circle cx="9.3" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.7" cy="13" r="1.1" fill="currentColor" stroke="none"/><path d="M9.5 16.2h5"/><path d="M2.5 12v3M21.5 12v3"/></symbol>
+      <symbol id="catpic-cooking-pot" viewBox="0 0 24 24"><path d="M5 10.5h14v4.5a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4z"/><path d="M3 10.5h18"/><path d="M9.5 7.2c-.8-.9.8-1.5 0-2.8M14 7.2c-.8-.9.8-1.5 0-2.8"/><path d="M2.5 12.5H5M19 12.5h2.5"/></symbol>
+      <symbol id="catpic-passport" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.2"/><circle cx="12" cy="10" r="2.7"/><path d="M9.4 10h5.2"/><path d="M10.3 15.5h3.4"/></symbol>
+      <symbol id="catpic-default" viewBox="0 0 24 24"><path d="M12 6.5c-1.8-1.4-4.3-1.8-7-1.5v12.5c2.7-.3 5.2.1 7 1.5 1.8-1.4 4.3-1.8 7-1.5V5c-2.7-.3-5.2.1-7 1.5z"/><path d="M12 6.5v12.5"/></symbol>
+    </defs>
+  </svg>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1 class="topbar-title">인생 지식 도감</h1>
+        <p class="topbar-sub">23개 분야 150편 · 용어 60선 · 위인 100인 · 미술·음악 100선</p>
+      </div>
+    </header>
+
+    <div class="mode-switch" role="tablist" aria-label="보기 모드">
+      <button class="mode-btn active" data-mode="notes" type="button">도감 (150)</button>
+      <button class="mode-btn" data-mode="cards" type="button">용어 (60)</button>
+      <button class="mode-btn" data-mode="people" type="button">위인 (100)</button>
+      <button class="mode-btn" data-mode="arts" type="button">명작 (100)</button>
+    </div>
+
+    <div id="notes-view">
+
+    <section class="hero" aria-label="학습 진행률">
+      <div class="hero-top">
+        <div>
+          <p class="hero-label">지금까지 쌓은 인생 지식</p>
+          <p class="hero-num"><span id="hero-read" style="font-size:36px;font-weight:700;color:#fff;margin-left:0">0</span><span id="hero-total">/ 150편 (0%)</span></p>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-v" id="hero-bm">0</div>
+            <div class="hero-stat-k">북마크</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-v" id="hero-quiz">0</div>
+            <div class="hero-stat-k">퀴즈 정답</div>
+          </div>
+        </div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="hero-bar"></div></div>
+      <button class="hero-pick" id="hero-pick-btn" type="button">
+        <span>
+          <span class="hero-pick-meta" id="hero-pick-meta">오늘의 추천</span>
+          <span class="hero-pick-title" id="hero-pick-title">불러오는 중...</span>
+        </span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-arrow-right"></use></svg>
+      </button>
+    </section>
+
+    <div class="search-wrap">
+      <span class="search-icon">
+        <svg class="glyph sm" aria-hidden="true"><use href="#glyph-search"></use></svg>
+      </span>
+      <input id="search-input" class="search-input" type="search" placeholder="예: 세계사, 손자병법, 등기부등본, 해열제, 동해, ISA..." aria-label="지식 검색">
+      <button id="search-clear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>
+        <svg class="glyph sm" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+
+    <div class="chips" role="tablist" aria-label="필터">
+      <button class="chip active" data-filter="all" type="button">전체</button>
+      <button class="chip" data-filter="req" type="button">필수 핵심만</button>
+      <button class="chip" data-filter="unread" type="button">안 읽음</button>
+      <button class="chip" data-filter="read" type="button">읽음 완료</button>
+      <button class="chip" data-filter="bm" type="button">북마크</button>
+    </div>
+
+    <div class="workspace">
+      <div class="left-col">
+        <div id="cat-grid-wrap">
+          <div class="section-head">
+            <h2 class="section-title">23개 분야</h2>
+            <span class="section-count">탭해서 펼치기</span>
+          </div>
+          <div class="cat-grid" id="cat-grid"></div>
+        </div>
+
+        <div id="list-wrap">
+          <div class="section-head">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0">
+              <button id="back-cat-btn" class="back-chip" type="button" hidden>
+                <svg class="glyph sm" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+                분야
+              </button>
+              <h2 class="section-title" id="list-section-title">전체 지식 목록</h2>
+            </div>
+            <span class="section-count" id="list-section-count">0편</span>
+          </div>
+          <div class="article-list" id="article-list"></div>
+          <p class="app-note">읽음 · 북마크 · 메모 · 퀴즈 기록은 이 기기 브라우저에만 저장돼요. 홈 화면에 추가하면 앱처럼 열려요.</p>
+        </div>
+      </div>
+
+      <aside class="reader" id="reader" aria-label="지식 상세 보기">
+        <div class="reader-bar">
+          <div class="reader-cat">
+            <span id="reader-cat-pic" class="cat-badge sm" aria-hidden="true"></span>
+            <span id="reader-cat-name">지식 노트</span>
+          </div>
+          <div class="reader-actions">
+            <button id="reader-bm-btn" class="reader-icon-btn" type="button" aria-label="북마크">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>
+            </button>
+            <button id="btn-close-reader" class="reader-icon-btn" type="button" aria-label="닫기">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+            </button>
+          </div>
+        </div>
+        <div class="reader-scroll" id="reader-body"></div>
+        <div class="reader-footer">
+          <button id="btn-prev" class="btn-sub" type="button" aria-label="이전">
+            <svg class="glyph sm" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+          </button>
+          <button id="btn-done" class="btn-primary" type="button">
+            <svg class="glyph sm" aria-hidden="true"><use href="#glyph-check"></use></svg>
+            <span id="btn-done-text">읽음 완료</span>
+          </button>
+          <button id="btn-next" class="btn-sub" type="button" aria-label="다음">
+            <svg class="glyph sm" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </button>
+        </div>
+      </aside>
+    </div>
+    </div> <!-- /#notes-view -->
+
+    <section id="cards-view" hidden aria-label="용어 카드 및 퀴즈">
+      <div class="t-progress-card">
+        <div class="t-prog-top">
+          <span id="term-prog-text">외운 용어 0 / 60개 (0%)</span>
+          <div class="t-submode">
+            <button class="tmode-btn active" data-tmode="cards" type="button">플래시카드</button>
+            <button class="tmode-btn" data-tmode="quiz" type="button">4지선다 퀴즈</button>
+          </div>
+        </div>
+        <div class="bar-track" style="margin-top:10px"><div class="bar-fill" id="term-prog-bar" style="width:0%"></div></div>
+      </div>
+
+      <div class="t-toolbar">
+        <div class="chips" id="term-cats" style="margin:0;flex:1"></div>
+        <div class="t-tools">
+          <button class="chip" id="term-hard-btn" type="button">헷갈림만</button>
+          <button class="chip" id="term-shuffle-btn" type="button">섞기</button>
+        </div>
+      </div>
+
+      <div id="flash-wrap"></div>
+      <div id="quiz-wrap" hidden></div>
+    </section>
+
+    <section id="people-view" hidden aria-label="세계 위인 100인">
+      <div class="t-progress-card">
+        <div class="t-prog-top">
+          <span id="ppl-prog-text">알아둔 위인 0 / 100명 (0%)</span>
+          <span class="section-count" id="ppl-count">100명</span>
+        </div>
+        <div class="bar-track" style="margin-top:10px"><div class="bar-fill" id="ppl-prog-bar" style="width:0%"></div></div>
+      </div>
+      <div class="search-wrap">
+        <input id="ppl-search" class="search-input" style="padding-left:16px" type="search" placeholder="이름·시대·업적 검색 (예: 칸트, 세종, 퀴리, AI)..." aria-label="위인 검색">
+      </div>
+      <div class="chips" id="ppl-cats"></div>
+      <div class="enc-grid" id="ppl-list"></div>
+    </section>
+
+    <section id="arts-view" hidden aria-label="미술·음악 명작 100선">
+      <div class="t-progress-card">
+        <div class="t-prog-top">
+          <span id="art-prog-text">체크한 명작 0 / 100선 (0%)</span>
+          <span class="section-count" id="art-count">100선</span>
+        </div>
+        <div class="bar-track" style="margin-top:10px"><div class="bar-fill" id="art-prog-bar" style="width:0%"></div></div>
+      </div>
+      <div class="search-wrap">
+        <input id="art-search" class="search-input" style="padding-left:16px" type="search" placeholder="작품·작가·시대 검색 (예: 고흐, 모차르트, 지브리)..." aria-label="명작 검색">
+      </div>
+      <div class="chips" id="art-kinds"></div>
+      <div class="enc-grid" id="art-list"></div>
+    </section>
+  </div>
+  <div class="reader-backdrop" id="reader-backdrop"></div>
+
+  <script src="data-part1.js"></script>
+  <script src="data-part2.js"></script>
+  <script src="data-part3.js"></script>
+  <script src="data-part4.js"></script>
+  <script src="data-part5.js"></script>
+  <script src="data-part6.js"></script>
+  <script src="data-part7.js"></script>
+  <script src="data-part8.js"></script>
+  <script src="data-terms.js"></script>
+  <script src="data-people.js"></script>
+  <script src="data-arts.js"></script>
+  <script src="app.js"></script>
+  <script src="terms.js"></script>
+  <script src="culture.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
