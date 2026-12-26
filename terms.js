@@ -239,9 +239,9 @@
     else renderFlash();
   };
 
-  const setMode = (m) => {
+  const setMode = (m, persist = true) => {
     mode = m;
-    sessionStorage.setItem("lk_mode", m);
+    if (persist) sessionStorage.setItem("lk_mode", m);
     const showNotes = m === "notes";
     notesView.hidden = !showNotes;
     cardsView.hidden = showNotes;
@@ -293,5 +293,6 @@
   });
 
   // Boot (위인·명작 탭이 저장돼 있으면 culture.js가 이어서 해당 화면을 보여 준다)
-  setMode(isTermMode(mode) ? mode : "notes");
+  const savedMode = mode;
+  setMode(isTermMode(savedMode) ? savedMode : "notes", isTermMode(savedMode));
 })();
