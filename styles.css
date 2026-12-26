@@ -15,6 +15,7 @@
   --warn: #B45309;
   --warn-bg: #FEF4E6;
   --shadow: 0 8px 28px rgb(0 0 0 / .14);
+  --line: #E3E6EA;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -33,6 +34,7 @@
     --bad-bg: rgb(248 113 113 / .14);
     --warn: #FBBF24;
     --warn-bg: rgb(251 191 36 / .14);
+    --line: rgb(255 255 255 / .14);
   }
 }
 
@@ -343,6 +345,12 @@ button:focus-visible, input:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+.cat-pic {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 .cat-prog {
   font-size: 12px;
@@ -783,22 +791,30 @@ button:focus-visible, input:focus-visible {
 
 /* Mode switch (Notes / Flashcards / People / Arts) */
 .mode-switch {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
   gap: 4px;
   padding: 4px;
   border-radius: 14px;
   background: var(--fill);
   margin-bottom: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
+.mode-switch::-webkit-scrollbar { display: none; }
 .mode-btn {
+  flex: 1 0 auto;
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 6px;
   border-radius: 11px;
   font-size: 13px;
   font-weight: 600;
   color: var(--quiet);
   white-space: nowrap;
+}
+@media (max-width: 430px) {
+  .mode-switch { gap: 3px; }
+  .mode-btn { font-size: 12px; padding: 0 4px; letter-spacing: -0.02em; }
 }
 .mode-btn.active {
   background: var(--card);
@@ -1076,5 +1092,24 @@ button:focus-visible, input:focus-visible {
   color: var(--quiet);
   margin-top: 2px;
 }
-
+.enc-card-wrap {
+  cursor: pointer;
+}
+.enc-link-btn {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid var(--line);
+}
+.enc-link-btn:active {
+  opacity: 0.7;
+}
 

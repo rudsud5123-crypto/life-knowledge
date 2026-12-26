@@ -1,6 +1,7 @@
 (() => {
   const PEOPLE = window.LIFE_PEOPLE || [];
   const ARTS = window.LIFE_ARTS || [];
+  const IDIOMS = window.LIFE_IDIOMS || [];
 
   const isDone = (prefix, id) => localStorage.getItem(prefix + id) === "1";
   const toggleDone = (prefix, id) => {
@@ -13,23 +14,28 @@
   let pQ = "";
   let aKind = "전체";
   let aQ = "";
+  let iKind = "전체";
+  let iQ = "";
 
   const $ = (s) => document.querySelector(s);
   const notesView = $("#notes-view");
   const cardsView = $("#cards-view");
   const peopleView = $("#people-view");
   const artsView = $("#arts-view");
+  const idiomsView = $("#idioms-view");
 
   function setMainTab(tab) {
     notesView.hidden = tab !== "notes";
     cardsView.hidden = tab !== "cards";
     peopleView.hidden = tab !== "people";
     artsView.hidden = tab !== "arts";
+    if (idiomsView) idiomsView.hidden = tab !== "idioms";
     document.querySelectorAll(".mode-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.mode === tab);
     });
     if (tab === "people") renderPeople();
     if (tab === "arts") renderArts();
+    if (tab === "idioms") renderIdioms();
   }
 
   // Override mode-btn click binding so all 4 tabs switch cleanly
@@ -122,24 +128,90 @@
     $("#art-list").innerHTML = list
       .map((a) => {
         const done = isDone("art_", a.id);
+        const isMusic = a.kind === "음악";
+        const extUrl = isMusic
+          ? `https://www.youtube.com/results?search_query=${encodeURIComponent(a.creator + " " + a.title)}`
+          : `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(a.creator + " " + a.title)}`;
+        const extLabel = isMusic ? "유튜브에서 듣기 ↗" : "작품 그림 보기 ↗";
         return `
-          <button class="enc-card ${done ? "is-done" : ""}" data-aid="${a.id}" type="button">
+          <div class="enc-card enc-card-wrap ${done ? "is-done" : ""}" data-aid="${a.id}" role="button" tabindex="0">
             <div class="enc-top">
-              <span class="enc-badge ${a.kind === "음악" ? "music" : "art"}">${a.kind} · ${a.era}</span>
+              <span class="enc-badge ${isMusic ? "music" : "art"}">${a.kind} · ${a.era}</span>
               ${done ? `<span class="enc-year" style="color:var(--ok);font-weight:700">✓ 감상함</span>` : ""}
             </div>
             <div class="enc-name">${a.title}</div>
             <div class="enc-role" style="margin:0">${a.creator}</div>
             <div class="enc-core">${a.point}</div>
-          </button>`;
+            <a class="enc-link-btn" href="${extUrl}" target="_blank" rel="noopener noreferrer">${extLabel}</a>
+          </div>`;
       })
       .join("");
 
     $("#art-list").querySelectorAll(".enc-card").forEach((el) => {
-      el.addEventListener("click", () => {
+      el.addEventListener("click", (e) => {
+        if (e.target.closest("a.enc-link-btn")) return;
         toggleDone("art_", el.dataset.aid);
         renderArts();
       });
+    });
+  }
+
+  // IDIOMS
+  function renderIdioms() {
+    if (!idiomsView) return;
+    const count = IDIOMS.filter((it) => isDone("idm_", it.id)).length;
+    const pct = IDIOMS.length ? Math.round((count / IDIOMS.length) * 100) : 0;
+    $("#idm-prog-text").textContent = `체크한 문구 ${count} / ${IDIOMS.length}선 (${pct}%)`;
+    $("#idm-prog-bar").style.width = pct + "%";
+
+    const kinds = ["전체", "사자성어", "속담", "명언"];
+    const kindsEl = $("#idm-kinds");
+    kindsEl.innerHTML = kinds
+      .map((k) => `<button class="chip ${iKind === k ? "active" : ""}" data-ikind="${k}" type="button">${k}</button>`)
+      .join("");
+    kindsEl.querySelectorAll("button").forEach((b) => {
+      b.addEventListener("click", () => {
+        iKind = b.dataset.ikind;
+        renderIdioms();
+      });
+    });
+
+    const q = iQ.trim().toLowerCase();
+    const list = IDIOMS.filter((it) => {
+      if (iKind !== "전체" && it.kind !== iKind) return false;
+      if (q && !(it.text + it.meaning + it.kind).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    $("#idm-count").textContent = `${list.length}선`;
+    $("#idm-list").innerHTML = list
+      .map((it) => {
+        const done = isDone("idm_", it.id);
+        return `
+          <button class="enc-card ${done ? "is-done" : ""}" data-iid="${it.id}" type="button">
+            <div class="enc-top">
+              <span class="enc-badge ${it.kind === "사자성어" ? "" : it.kind === "속담" ? "art" : "music"}">${it.kind}</span>
+              ${done ? `<span class="enc-year" style="color:var(--ok);font-weight:700">✓ 체크함</span>` : ""}
+            </div>
+            <div class="enc-name">${it.text}</div>
+            <div class="enc-core">${it.meaning}</div>
+          </button>`;
+      })
+      .join("");
+
+    $("#idm-list").querySelectorAll(".enc-card").forEach((el) => {
+      el.addEventListener("click", () => {
+        toggleDone("idm_", el.dataset.iid);
+        renderIdioms();
+      });
+    });
+  }
+
+  const iSearch = $("#idm-search");
+  if (iSearch) {
+    iSearch.addEventListener("input", () => {
+      iQ = iSearch.value;
+      renderIdioms();
     });
   }
 
@@ -158,9 +230,9 @@
     });
   }
 
-  // Restore saved tab if people or arts
+  // Restore saved tab if people, arts, or idioms
   const saved = sessionStorage.getItem("lk_mode");
-  if (saved === "people" || saved === "arts") {
+  if (saved === "people" || saved === "arts" || saved === "idioms") {
     setMainTab(saved);
   }
 })();

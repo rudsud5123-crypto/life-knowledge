@@ -1,5 +1,5 @@
 /* 인생 지식 도감 — offline cache (network-first, cache fallback) */
-const CACHE = "life-knowledge-v1";
+const CACHE = "life-knowledge-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -15,9 +15,11 @@ const ASSETS = [
   "./data-part6.js",
   "./data-part7.js",
   "./data-part8.js",
+  "./data-part9.js",
   "./data-terms.js",
   "./data-people.js",
   "./data-arts.js",
+  "./data-idioms.js",
   "./manifest.json",
   "./icon-180.png",
   "./icon-192.png",

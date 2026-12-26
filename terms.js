@@ -255,7 +255,7 @@
     }
   };
 
-  // 위인·명작 탭은 culture.js가 전환하므로 여기서는 용어 관련 탭만 처리
+  // 위인·명작·명언 탭은 culture.js가 전환하므로 여기서는 용어 관련 탭만 처리
   const isTermMode = (m) => m === "notes" || m === "cards" || m === "quiz";
   modeBtns.forEach((b) => {
     b.addEventListener("click", () => {
@@ -292,7 +292,7 @@
     renderCardsArea();
   });
 
-  // Boot (위인·명작 탭이 저장돼 있으면 culture.js가 이어서 해당 화면을 보여 준다)
+  // Boot (위인·명작·명언 탭이 저장돼 있으면 culture.js가 이어서 해당 화면을 보여 준다)
   const savedMode = mode;
   setMode(isTermMode(savedMode) ? savedMode : "notes", isTermMode(savedMode));
 })();

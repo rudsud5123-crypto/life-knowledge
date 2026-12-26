@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>인생 지식 도감</title>
-  <meta name="description" content="23개 분야 150편 지식 노트 · 용어 60선 · 세계 위인 100인 · 미술·음악 명작 100선">
+  <meta name="description" content="26개 분야 161편 지식 노트 · 용어 60선 · 세계 위인 100인 · 미술·음악 명작 100선 · 사자성어·속담·명언 100선">
   <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
   <meta name="mobile-web-app-capable" content="yes">
@@ -61,15 +61,16 @@
     <header class="topbar">
       <div>
         <h1 class="topbar-title">인생 지식 도감</h1>
-        <p class="topbar-sub">23개 분야 150편 · 용어 60선 · 위인 100인 · 미술·음악 100선</p>
+        <p class="topbar-sub">26개 분야 161편 · 용어 60 · 위인 100 · 명작 100 · 명언·속담 100</p>
       </div>
     </header>
 
     <div class="mode-switch" role="tablist" aria-label="보기 모드">
-      <button class="mode-btn active" data-mode="notes" type="button">도감 (150)</button>
+      <button class="mode-btn active" data-mode="notes" type="button">도감 (161)</button>
       <button class="mode-btn" data-mode="cards" type="button">용어 (60)</button>
       <button class="mode-btn" data-mode="people" type="button">위인 (100)</button>
       <button class="mode-btn" data-mode="arts" type="button">명작 (100)</button>
+      <button class="mode-btn" data-mode="idioms" type="button">명언 (100)</button>
     </div>
 
     <div id="notes-view">
@@ -78,7 +79,7 @@
       <div class="hero-top">
         <div>
           <p class="hero-label">지금까지 쌓은 인생 지식</p>
-          <p class="hero-num"><span id="hero-read" style="font-size:36px;font-weight:700;color:#fff;margin-left:0">0</span><span id="hero-total">/ 150편 (0%)</span></p>
+          <p class="hero-num"><span id="hero-read" style="font-size:36px;font-weight:700;color:#fff;margin-left:0">0</span><span id="hero-total">/ 161편 (0%)</span></p>
         </div>
         <div class="hero-stats">
           <div class="hero-stat">
@@ -123,7 +124,7 @@
       <div class="left-col">
         <div id="cat-grid-wrap">
           <div class="section-head">
-            <h2 class="section-title">23개 분야</h2>
+            <h2 class="section-title">26개 분야</h2>
             <span class="section-count">탭해서 펼치기</span>
           </div>
           <div class="cat-grid" id="cat-grid"></div>
@@ -141,7 +142,7 @@
             <span class="section-count" id="list-section-count">0편</span>
           </div>
           <div class="article-list" id="article-list"></div>
-          <p class="app-note">읽음 · 북마크 · 메모 · 퀴즈 기록은 이 기기 브라우저에만 저장돼요. 홈 화면에 추가하면 앱처럼 열려요.</p>
+          <p class="app-note">읽음 · 북마크 · 메모 · 퀴즈 기록은 이 기기 브라우저에만 저장돼요. 홈 화면에 추가하면 앱처럼 열려요.<br>법령·세법·지원금은 2026년 기준 참고용 요약이며 신청 전 고용24·국세청·복지로 등 공식 기관에서 확인해 주세요.</p>
         </div>
       </div>
 
@@ -230,6 +231,21 @@
       <div class="chips" id="art-kinds"></div>
       <div class="enc-grid" id="art-list"></div>
     </section>
+
+    <section id="idioms-view" hidden aria-label="사자성어·속담·명언 100선">
+      <div class="t-progress-card">
+        <div class="t-prog-top">
+          <span id="idm-prog-text">체크한 문구 0 / 100선 (0%)</span>
+          <span class="section-count" id="idm-count">100선</span>
+        </div>
+        <div class="bar-track" style="margin-top:10px"><div class="bar-fill" id="idm-prog-bar" style="width:0%"></div></div>
+      </div>
+      <div class="search-wrap">
+        <input id="idm-search" class="search-input" style="padding-left:16px" type="search" placeholder="사자성어·속담·명언·뜻 검색 (예: 새옹지마, 복리, 데카르트)..." aria-label="명언·속담 검색">
+      </div>
+      <div class="chips" id="idm-kinds"></div>
+      <div class="enc-grid" id="idm-list"></div>
+    </section>
   </div>
   <div class="reader-backdrop" id="reader-backdrop"></div>
 
@@ -241,9 +257,11 @@
   <script src="data-part6.js"></script>
   <script src="data-part7.js"></script>
   <script src="data-part8.js"></script>
+  <script src="data-part9.js"></script>
   <script src="data-terms.js"></script>
   <script src="data-people.js"></script>
   <script src="data-arts.js"></script>
+  <script src="data-idioms.js"></script>
   <script src="app.js"></script>
   <script src="terms.js"></script>
   <script src="culture.js"></script>

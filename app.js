@@ -8,6 +8,8 @@
     ...(window.LIFE_CATEGORIES_6 || []),
     ...(window.LIFE_CATEGORIES_7 || []),
     ...(window.LIFE_CATEGORIES_8 || []),
+    // data-part9.js pushes into window.LIFE_DATA with title/short keys
+    ...(window.LIFE_DATA || []).map((c) => ({ ...c, name: c.name || c.title, desc: c.desc || c.short })),
   ];
 
   const ALL_ITEMS = [];
